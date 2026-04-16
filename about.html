@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>32 Smiles | About Our Clinic</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <style>
+        :root { 
+            --primary: #0EA5E9; /* Sky Blue */
+            --accent: #14B8A6; /* Mint Teal */
+            --dark-blue: #0F172A; /* Deep Blue */
+            --bg-light: #F8FAFC;
+        }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, sans-serif; 
+            background-color: var(--bg-light); 
+            color: #334155; 
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; 
+        }
+        
+        .text-primary-theme { color: var(--primary) !important; }
+        .bg-primary-theme { background-color: var(--primary) !important; color: white; }
+        .text-accent-theme { color: var(--accent) !important; }
+        .bg-accent-theme { background-color: var(--accent) !important; color: white; }
+        
+        .btn-theme { background-color: var(--accent); color: white; border: none; transition: 0.3s; }
+        .btn-theme:hover { background-color: #0D9488; color: white; transform: translateY(-2px); }
+        .btn-outline-theme { border: 2px solid var(--primary); color: var(--primary); font-weight: bold; transition: 0.3s; }
+        .btn-outline-theme:hover { background-color: var(--primary); color: white; }
+
+        /* Doctor Card Styling */
+        .doctor-card { 
+            transition: transform 0.3s ease, box-shadow 0.3s ease; 
+            border: 1px solid #E2E8F0; 
+            background-color: white;
+        }
+        .doctor-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08) !important; 
+            border-color: var(--primary); 
+        }
+        
+        /* Ensures all headshots are perfectly uniform */
+        .doctor-img { 
+            height: 280px; 
+            object-fit: cover; 
+            width: 100%; 
+            border-bottom: 3px solid var(--accent);
+            background-color: #e9ecef;
+        }
+
+        .specialty-badge {
+            background-color: #E0F2FE;
+            color: var(--primary);
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3 text-primary-theme" href="index.html">
+                <i class="bi bi-emoji-smile-fill text-accent-theme me-2"></i>32 Smiles
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto fw-medium">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+                    <li class="nav-item"><a class="nav-link active text-primary-theme" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex gap-2 mt-3 mt-lg-0">
+                    <a href="appointment.html" class="btn btn-outline-theme rounded-pill px-4">Book Appointment</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- about us start here -->
+    <div class="bg-dark-blue py-5" style="background-color: var(--dark-blue);">
+        <div class="container text-center text-white py-4">
+            <h1 class="display-4 fw-bold mb-3">Redefining Dental Care</h1>
+            <p class="lead text-white-50 w-75 mx-auto mb-0">Since 2010, 32 Smiles has been committed to providing state-of-the-art, pain-free dentistry. We believe that a healthy smile is the foundation of a healthy life. Meet the specialists dedicated to your care.</p>
+        </div>
+    </div>
+
+    <div class="container py-5 my-4 border-bottom">
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <i class="bi bi-heart-pulse-fill text-accent-theme fs-1 mb-3"></i>
+                <h4 class="fw-bold">Patient-First Care</h4>
+                <p class="text-muted">Your comfort and health are our top priorities. We tailor every treatment to your unique needs.</p>
+            </div>
+            <div class="col-md-4">
+                <i class="bi bi-shield-check text-primary-theme fs-1 mb-3"></i>
+                <h4 class="fw-bold">Advanced Technology</h4>
+                <p class="text-muted">Equipped with 3D imaging and laser dentistry to ensure precision and minimal discomfort.</p>
+            </div>
+            <div class="col-md-4">
+                <i class="bi bi-award-fill text-warning fs-1 mb-3"></i>
+                <h4 class="fw-bold">Expert Specialists</h4>
+                <p class="text-muted">A multidisciplinary team of board-certified experts working together under one roof.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mb-5 pb-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-dark">Meet Our Medical Team</h2>
+            <p class="text-muted">Over 20 specialized professionals ready to bring your smile to life.</p>
+        </div>
+        
+        <div class="row g-4" id="team-container">
+            </div>
+    </div>
+
+    <footer class="bg-dark text-white py-4 mt-auto border-top border-secondary">
+        <div class="container text-center">
+            <h5 class="fw-bold mb-2"><i class="bi bi-emoji-smile-fill text-accent-theme me-2"></i>32 Smiles</h5>
+            <p class="text-white-50 small mb-0">© 2026 32 Smiles Dental Clinic. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // 1. DOCTOR DATA ARRAY: 24 distinct doctors.
+
+        const doctors = [
+            { name: "Dr. Sarah Jenkins", specialty: "Orthodontist", exp: "12 Years", img: "https://i.pinimg.com/736x/a0/2c/fb/a02cfb3c7982465c2da06d90bcf2dd02.jpg" },
+            { name: "Dr. Michael Chen", specialty: "Oral Surgeon", exp: "15 Years", img: "https://i.pinimg.com/1200x/fc/1c/fa/fc1cfaf9bb456cd36aaa58946cde3b3e.jpg" },
+            { name: "Dr. Emily Carter", specialty: "Pediatric Dentist", exp: "8 Years", img: "https://i.pinimg.com/736x/6f/66/2c/6f662c6bb53356a3fee4e3f00c46c0bd.jpg" },
+            { name: "Dr. James Wilson", specialty: "Endodontist", exp: "10 Years", img: "https://i.pinimg.com/1200x/b2/a4/d1/b2a4d1ac145a551796a41205b94d024c.jpg" },
+            { name: "Dr. Olivia Martinez", specialty: "Cosmetic Dentist", exp: "7 Years", img: "https://i.pinimg.com/1200x/ca/f8/0b/caf80bc1c40d02cdbd7cf8e100c13ca9.jpg" },
+            { name: "Dr. William Taylor", specialty: "General Dentist", exp: "20 Years", img: "https://i.pinimg.com/736x/68/8a/b8/688ab8581f5d9a616f1cc4b69fc76c0d.jpg" },
+            { name: "Dr. Sophia Anderson", specialty: "Periodontist", exp: "11 Years", img: "https://i.pinimg.com/1200x/56/db/29/56db29a8f9f0143e89aa6d0da93c9dd1.jpg" },
+            { name: "Dr. David Thomas", specialty: "Prosthodontist", exp: "14 Years", img: "https://i.pinimg.com/1200x/ff/1b/95/ff1b9565a603831947ab76b5bff4e7ed.jpg" },
+            { name: "Dr. Isabella Jackson", specialty: "Orthodontist", exp: "9 Years", img: "https://i.pinimg.com/736x/f4/77/c3/f477c3781d2f4db5af11a3b26f257ad3.jpg" },
+            { name: "Dr. Richard White", specialty: "Oral Surgeon", exp: "18 Years", img: "https://i.pinimg.com/736x/6a/17/9d/6a179d13eb75c38021970f451c639c8a.jpg" },
+            { name: "Dr. Mia Harris", specialty: "Pediatric Dentist", exp: "8 Years", img: "https://i.pinimg.com/736x/dc/c1/19/dcc119e562c7e4e789e57580c22d69c0.jpg" },
+            { name: "Dr. Joseph Martin", specialty: "Endodontist", exp: "29 Years", img: "https://i.pinimg.com/1200x/4e/86/b4/4e86b416400ef6f1567f2ddd41146ed4.jpg" },
+            { name: "Dr. Charlotte Thompson", specialty: "Cosmetic Dentist", exp: "5 Years", img: "https://i.pinimg.com/1200x/a8/c9/e2/a8c9e2f382aa371ba40254cb1c21c413.jpg" },
+            { name: "Dr. Charles Garcia", specialty: "General Dentist", exp: "6 Years", img: "https://i.pinimg.com/736x/9d/03/9c/9d039cab31c7d1835878e7bba51b32f5.jpg" },
+            { name: "Dr. Amelia Martinez", specialty: "Periodontist", exp: "10 Years", img: "https://i.pinimg.com/1200x/fb/72/1f/fb721f413b2a94b58a955719cef49b72.jpg" },
+            { name: "Dr. Christopher Robinson", specialty: "Prosthodontist", exp: "9 Years", img: "https://i.pinimg.com/1200x/ad/8b/1b/ad8b1b439c5e83fc6adab01f80b924b3.jpg" },
+            { name: "Dr. Harper Clark", specialty: "Orthodontist", exp: "10 Years", img: "https://i.pinimg.com/1200x/96/53/38/9653388808b2d3a228f6074ad8e1adfa.jpg" },
+            { name: "Dr. Daniel Rodriguez", specialty: "Oral Surgeon", exp: "19 Years", img: "https://i.pinimg.com/736x/4c/6f/16/4c6f169845791a75d4eb30a728ff3b8c.jpg" },
+            { name: "Dr. Evelyn Lewis", specialty: "Pediatric Dentist", exp: "9 Years", img: "https://i.pinimg.com/1200x/a0/db/be/a0dbbe8116873836550b9dc338de1622.jpg" },
+            { name: "Dr. Paul Lee", specialty: "Endodontist", exp: "12 Years", img: "https://i.pinimg.com/736x/78/2d/c2/782dc2da9188847b794e34397b314b9a.jpg" },
+            { name: "Dr. Abigail Walker", specialty: "Cosmetic Dentist", exp: "8 Years", img: "https://i.pinimg.com/1200x/39/27/97/39279730ca134c9c9db3a6305a63c480.jpg" },
+            { name: "Dr. Mark Hall", specialty: "General Dentist", exp: "25 Years", img: "https://i.pinimg.com/736x/8b/65/f8/8b65f81d69e492b6f833aec31183aec7.jpg" },
+            { name: "Dr. Grace Allen", specialty: "Periodontist", exp: "14 Years", img: "https://i.pinimg.com/736x/25/8d/e7/258de7f91f776d8edacb38be4900b44a.jpg" },
+            { name: "Dr. Steven Young", specialty: "Prosthodontist", exp: "17 Years", img: "https://i.pinimg.com/1200x/e9/77/74/e97774cc99e0f600a162725bf635a604.jpg" }
+        ];
+
+        // 2. RENDER FUNCTION
+        const container = document.getElementById('team-container');
+
+        function renderDoctors() {
+            doctors.forEach(doctor => {
+                // col-lg-3 creates a 4-column grid on large screens, col-md-4 is 3 columns on tablets
+                const cardHTML = `
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="card doctor-card h-100 rounded-4 overflow-hidden">
+                            <img src="${doctor.img}" class="card-img-top doctor-img" alt="${doctor.name}" loading="lazy">
+                            <div class="card-body p-4 text-center d-flex flex-column">
+                                <span class="specialty-badge">${doctor.specialty}</span>
+                                <h5 class="fw-bold mb-1 text-dark">${doctor.name}</h5>
+                                <p class="text-muted small mb-3"><i class="bi bi-clock-history me-1"></i> ${doctor.exp} Experience</p>
+                                
+                                <div class="mt-auto">
+                                    <a href="appointment.html?doctor=${encodeURIComponent(doctor.name)}" class="btn btn-sm btn-outline-theme w-100 rounded-pill">
+                                        Book Consultation
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += cardHTML;
+            });
+        }
+
+        // 3. INITIALIZE
+        renderDoctors();
+
+    </script>
+</body>
+</html>

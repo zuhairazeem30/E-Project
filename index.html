@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>32 Smiles | Complete Dental Care</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <style>
+        /* :root defines variables we can use anywhere in the CSS to keep our brand colors consistent */
+        :root {
+            --primary: #0EA5E9; /* Our main brand color: Sky Blue */
+            --accent: #14B8A6; /* Our highlight color: Mint Teal */
+            --dark-blue: #0F172A; /* Deep blue for dark backgrounds */
+        }
+        
+        /* Sets the default font and background color for the entire website */
+        body { 
+            font-family: 'Segoe UI', Tahoma, sans-serif; 
+            background-color: #F8FAFC; 
+            color: #334155; 
+        }
+        
+        /* Custom classes to quickly apply our brand colors to backgrounds and text */
+        .bg-primary-theme { background-color: var(--primary) !important; color: white; }
+        .text-primary-theme { color: var(--primary) !important; }
+        .bg-accent-theme { background-color: var(--accent) !important; color: white; }
+        .text-accent-theme { color: var(--accent) !important; }
+        
+        /* Styling for our solid colored buttons with a hover animation (moves up slightly) */
+        .btn-theme { background-color: var(--accent); color: white; border: none; transition: 0.3s; }
+        .btn-theme:hover { background-color: #0D9488; color: white; transform: translateY(-2px); }
+        
+        /* Styling for our transparent buttons with a colored border */
+        .btn-outline-theme { border: 2px solid var(--primary); color: var(--primary); font-weight: bold; transition: 0.3s; }
+        .btn-outline-theme:hover { background-color: var(--primary); color: white; }
+
+        /* Slider (Carousel) minimum height and background cover settings so images fit the screen properly */
+        .carousel-item { height: 75vh; min-height: 500px; background: no-repeat center center scroll; background-size: cover; }
+        /* A dark overlay on top of the slider images so the white text is easy to read */
+        .carousel-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(rgba(15, 23, 42, 0.4), rgba(15, 23, 42, 0.7)); }
+        
+        /* Utility class to give consistent top and bottom spacing between distinct sections of the page */
+        .section-padding { padding: 80px 0; }
+        
+        /* Hover effect for cards (like pricing and features) to make them float when the mouse is over them */
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important; }
+        
+        /* Accordion (FAQ) styling to match our blue theme */
+        .accordion-button:not(.collapsed) { background-color: #E0F2FE; color: var(--primary); }
+
+        
+    </style>
+</head>
+<body>
+    <!-- navbar start -->
+    <div class="bg-dark-blue text-white py-2 d-none d-lg-block" style="background-color: var(--dark-blue);">
+        <div class="container d-flex justify-content-between small">
+            <div>
+                <i class="bi bi-telephone-fill text-accent-theme me-2"></i> (555) 32-SMILE
+                <i class="bi bi-envelope-fill text-accent-theme ms-4 me-2"></i> care@32smiles.com
+            </div>
+            <div>
+                <i class="bi bi-clock-fill text-accent-theme me-2"></i> Mon - Fri: 8:00 AM - 6:00 PM | Sat-Sun: Emergencies Only
+            </div>
+        </div>
+    </div>
+    
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3 text-primary-theme" href="index.html">
+                <i class="bi bi-emoji-smile-fill text-accent-theme me-2"></i>32 Smiles
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto fw-medium">
+                    <li class="nav-item"><a class="nav-link active text-primary-theme" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                
+                <div class="d-flex gap-2 mt-3 mt-lg-0">
+                    <a href="appointment.html" class="btn btn-outline-theme rounded-pill px-4">Book Appointment</a>
+                    <a href="signup.html" class="btn btn-theme rounded-pill fw-bold px-4">Patient Portal</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Slider -->
+
+    <div id="homeSlider" class="carousel slide carousel-fade" data-bs-ride="carousel">
+        
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="2"></button>
+        </div>
+        
+        <div class="carousel-inner">
+            
+            <div class="carousel-item active" style="background-image: url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1600&q=80')">
+                <div class="carousel-overlay"></div> <div class="carousel-caption d-flex flex-column h-100 align-items-center justify-content-center mb-5 pb-5">
+                    <span class="badge bg-accent-theme mb-3 px-3 py-2 fs-6 rounded-pill">Voted #1 Clinic in NY</span>
+                    <h1 class="display-2 fw-bold text-white mb-3">Modern Dental Care</h1>
+                    <p class="lead text-light mb-4 w-75">Experience state-of-the-art technology and compassionate care designed for a completely painless experience.</p>
+                    <a href="appointment.html" class="btn btn-theme btn-lg rounded-pill px-5 fw-bold shadow">Schedule a Visit</a>
+                </div>
+            </div>
+            
+            <div class="carousel-item" >
+                <div class="carousel-overlay" style="background-image: url(https://i.pinimg.com/1200x/1d/7a/2c/1d7a2cac46d327c7024768b2f8d7c146.jpg)"></div> <div class="carousel-caption d-flex flex-column h-100 align-items-center justify-content-center mb-5 pb-5">
+                    <h1 class="display-2 fw-bold text-white mb-3">Smile With Confidence</h1>
+                    <p class="lead text-light mb-4 w-75">Advanced cosmetic dentistry, clear aligners, and professional whitening tailored to your unique facial structure.</p>
+                </div>
+            </div>
+            
+            <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1600&q=80')">
+                <div class="carousel-overlay"></div> <div class="carousel-caption d-flex flex-column h-100 align-items-center justify-content-center mb-5 pb-5">
+                    <h1 class="display-2 fw-bold text-white mb-3">Family Friendly Environment</h1>
+                    <p class="lead text-light mb-4 w-75">From pediatric care to senior restorative dentistry, we protect smiles at every stage of life.</p>
+                    <a href="contact.html" class="btn btn-theme btn-lg rounded-pill px-5 fw-bold shadow">Contact Us Today</a>
+                </div>
+            </div>
+        </div>
+        
+        <button class="carousel-control-prev" type="button" data-bs-target="#homeSlider" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#homeSlider" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <div class="container section-padding border-bottom">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <h6 class="text-accent-theme fw-bold text-uppercase">Welcome to 32 Smiles</h6>
+                <h2 class="display-5 fw-bold text-dark mb-4">Protecting the foundation of your oral health.</h2>
+                <p class="text-muted lead mb-4">Routine checkups are about much more than just a bright smile. They are essential for protecting the deep, vital structures of your teeth from irreversible decay.</p>
+                <p class="text-muted mb-4">When plaque hardens into tartar, it slowly eats through the protective enamel. If left untreated, bacteria can reach the sensitive dentin and eventually infect the inner pulp, leading to severe pain.</p>
+                <a href="about.html" class="btn btn-outline-theme rounded-pill px-4">Learn More About Our Approach <i class="bi bi-arrow-right ms-2"></i></a>
+            </div>
+            <div class="col-lg-6 text-center">
+                
+                <p class="small text-muted mt-3 fst-italic">Our preventative care targets surface decay before it breaches the dentin and pulp.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white section-padding">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold text-primary-theme">Why Choose 32 Smiles?</h2>
+                <p class="text-muted">We have reimagined the dental experience to put your comfort first.</p>
+            </div>
+            
+            <div class="row g-4 text-center">
+                <div class="col-md-4">
+                    <div class="p-4 border rounded-4 card-hover h-100 bg-light">
+                        <div class="display-4 text-accent-theme mb-3"><i class="bi bi-heart-pulse"></i></div>
+                        <h4 class="fw-bold">Anxiety-Free Zone</h4>
+                        <p class="text-muted mb-0">We specialize in nervous patients. Enjoy noise-canceling headphones, sedation options, and a judgment-free environment.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 border rounded-4 card-hover h-100 bg-light">
+                        <div class="display-4 text-primary-theme mb-3"><i class="bi bi-display"></i></div>
+                        <h4 class="fw-bold">Smart Technology</h4>
+                        <p class="text-muted mb-0">No more gooey impressions. We utilize 3D intraoral scanners and ultra-low radiation digital X-rays for precision care.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 border rounded-4 card-hover h-100 bg-light">
+                        <div class="display-4 text-accent-theme mb-3"><i class="bi bi-shield-check"></i></div>
+                        <h4 class="fw-bold">Experienced Specialists</h4>
+                        <p class="text-muted mb-0">Our board-certified doctors handle everything from routine cleanings to complex full-mouth surgical restorations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container section-padding border-top">
+        <div class="text-center mb-5">
+            <h6 class="text-accent-theme fw-bold text-uppercase">Transparent Care</h6>
+            <h2 class="display-5 fw-bold text-primary-theme">Operations & Pricing</h2>
+            <p class="text-muted">We believe in upfront, honest pricing for all our clinical treatments. No hidden fees.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm p-4 text-center rounded-4 card-hover">
+                    <div class="display-5 text-accent-theme mb-3"><i class="bi bi-person-check"></i></div>
+                    <h4 class="fw-bold">General Checkup</h4>
+                    <p class="text-muted small">Includes deep cleaning, scaling, and digital X-rays.</p>
+                    <h2 class="fw-bold text-primary-theme mt-auto">$120<span class="fs-6 text-muted fw-normal">/visit</span></h2>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm p-4 text-center rounded-4 card-hover">
+                    <div class="display-5 text-accent-theme mb-3"><i class="bi bi-stars"></i></div>
+                    <h4 class="fw-bold">Teeth Whitening</h4>
+                    <p class="text-muted small">Professional LED whitening session (up to 3 shades lighter).</p>
+                    <h2 class="fw-bold text-primary-theme mt-auto">$199<span class="fs-6 text-muted fw-normal">/session</span></h2>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm p-4 text-center rounded-4 card-hover">
+                    <div class="display-5 text-accent-theme mb-3"><i class="bi bi-bandaid"></i></div>
+                    <h4 class="fw-bold">Tooth Extraction</h4>
+                    <p class="text-muted small">Safe, painless removal of damaged teeth or wisdom teeth.</p>
+                    <h2 class="fw-bold text-primary-theme mt-auto">$150<span class="fs-6 text-muted fw-normal">/extraction</span></h2>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm p-4 text-center rounded-4 card-hover">
+                    <div class="display-5 text-accent-theme mb-3"><i class="bi bi-tools"></i></div>
+                    <h4 class="fw-bold">Root Canal Therapy</h4>
+                    <p class="text-muted small">Painless endodontic therapy to save severely infected teeth.</p>
+                    <h2 class="fw-bold text-primary-theme mt-auto">$650<span class="fs-6 text-muted fw-normal">/tooth</span></h2>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm p-4 text-center rounded-4 card-hover">
+                    <div class="display-5 text-accent-theme mb-3"><i class="bi bi-nut"></i></div>
+                    <h4 class="fw-bold">Dental Implants</h4>
+                    <p class="text-muted small">Permanent titanium post and custom porcelain crown.</p>
+                    
+                    <h2 class="fw-bold text-primary-theme mt-auto">$1,500<span class="fs-6 text-muted fw-normal">/implant</span></h2>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-lg p-4 text-center rounded-4 bg-primary-theme card-hover">
+                    <div class="display-5 text-white mb-3"><i class="bi bi-braces"></i></div>
+                    <h4 class="fw-bold text-white">Clear Aligners</h4>
+                    <p class="text-white-50 small">Custom invisible trays to perfectly straighten your smile.</p>
+                    <h2 class="fw-bold text-white mt-auto">From $2,999</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-light section-padding">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5">
+                    <h3 class="fw-bold text-primary-theme mb-3">Insurance & Payment Options</h3>
+                    <p class="text-muted">We don't want finances to stand in the way of your dental health. We accept all major PPO insurance plans and handle the billing for you.</p>
+                    <ul class="list-unstyled text-muted lh-lg">
+                        <li><i class="bi bi-check-circle-fill text-accent-theme me-2"></i> Delta Dental</li>
+                        <li><i class="bi bi-check-circle-fill text-accent-theme me-2"></i> MetLife</li>
+                        <li><i class="bi bi-check-circle-fill text-accent-theme me-2"></i> Cigna & Aetna</li>
+                        <li><i class="bi bi-check-circle-fill text-accent-theme me-2"></i> BlueCross BlueShield</li>
+                    </ul>
+                    <p class="text-muted mt-3"><strong>No Insurance? No Problem.</strong> Ask about our in-house membership plan or 0% interest financing through CareCredit.</p>
+                </div>
+                <div class="col-lg-7 text-center">
+                    <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=600&q=80" alt="Financing Options" class="img-fluid rounded-4 shadow">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container section-padding">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-primary-theme">Frequently Asked Questions</h2>
+            <p class="text-muted">Everything you need to know before your first visit.</p>
+        </div>
+        
+        <div class="accordion w-75 mx-auto shadow-sm" id="faqAccordion">
+            
+            <div class="accordion-item border-0 border-bottom">
+                <h2 class="accordion-header">
+                    <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                        Are you accepting new patients?
+                    </button>
+                </h2>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body text-muted">
+                        Yes! We are currently accepting new patients of all ages. You can easily book your first appointment through our online portal or by giving us a call.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="accordion-item border-0 border-bottom">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                        What should I bring to my first appointment?
+                    </button>
+                </h2>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body text-muted">
+                        Please bring a valid photo ID, your dental insurance card (if applicable), and a list of any medications you are currently taking. 
+                    </div>
+                </div>
+            </div>
+            
+            <div class="accordion-item border-0 border-bottom">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                        Do dental implants hurt?
+                    </button>
+                </h2>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body text-muted">
+                        No. The procedure is performed under local anesthesia, so you will not feel any pain during the surgery. Most patients report that the recovery is much easier than a tooth extraction. We also offer sedation options if you are anxious.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-primary-theme text-white text-center py-5">
+        <div class="container py-4">
+            <h2 class="display-6 fw-bold mb-3">Ready to transform your smile?</h2>
+            <p class="lead text-white-50 mb-4">Book your appointment today and take the first step towards a healthier, happier you.</p>
+            <a href="appointment.html" class="btn btn-light text-primary-theme btn-lg rounded-pill px-5 fw-bold shadow">Book Your Appointment Now</a>
+        </div>
+    </div>
+    <!-- footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-emoji-smile-fill text-accent-theme me-2"></i>32 Smiles</h5>
+                    <p class="text-white-50 small pe-lg-4">Modern, gentle, and transparent dental care. Protecting your oral health with state-of-the-art technology and a patient-first approach.</p>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled text-white-50 small lh-lg">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+                        <li><a href="products.html" class="text-white-50 text-decoration-none">Products</a></li>
+                        <li><a href="about.html" class="text-white-50 text-decoration-none">About Us</a></li>
+                        <li><a href="contact.html" class="text-white-50 text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-4">
+                    <h6 class="fw-bold mb-3">Contact Us</h6>
+                    <ul class="list-unstyled text-white-50 small lh-lg">
+                        <li><i class="bi bi-geo-alt me-2 text-accent-theme"></i> 123 Smile Ave, Suite 100</li>
+                        <li><i class="bi bi-telephone me-2 text-accent-theme"></i> (555) 32-SMILE</li>
+                        <li><i class="bi bi-envelope me-2 text-accent-theme"></i> care@32smiles.com</li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-4">
+                    <h6 class="fw-bold mb-3">Clinic Hours</h6>
+                    <ul class="list-unstyled text-white-50 small lh-lg">
+                        <li class="d-flex justify-content-between border-bottom border-secondary pb-1 mb-1"><span>Mon - Fri:</span> <span>8:00 AM - 6:00 PM</span></li>
+                        <li class="d-flex justify-content-between text-accent-theme pt-1"><span>Sat - Sun:</span> <span>Emergencies</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="text-center text-white-50 small border-top border-secondary pt-4 mt-4">
+                © 2026 32 Smiles Dental Clinic. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
